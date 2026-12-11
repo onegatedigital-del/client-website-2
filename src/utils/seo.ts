@@ -5,39 +5,37 @@ export interface PageSEO {
 
 const ROUTE_SEO: Record<string, PageSEO> = {
   '/': {
-    title: 'Oak & Key | Claire Bennett, REALTOR® · Plano, Frisco, Allen & McKinney Homes',
+    title: 'Oak & Key | Independent Residential Real Estate Advisory',
     description:
-      'Opening Doors for DFW Families. Explore residential homes in Plano, Frisco, Allen, and McKinney with Claire Bennett at Oak & Key.',
+      'Thoughtful residential representation for buyers and sellers across Plano, Frisco, Allen, and McKinney with Claire Bennett at Oak & Key.',
   },
   '/about': {
-    title: 'About Claire Bennett | Oak & Key · Plano, Frisco, Allen & McKinney, TX',
+    title: 'About Claire Bennett | Oak & Key Residential Real Estate',
     description:
-      'Meet Claire Bennett, REALTOR with Crestline Realty Group. Calm, knowledgeable real estate guidance for families across Collin County and North Texas.',
+      'Meet Claire Bennett, Licensed Real Estate Broker offering direct, one-on-one residential representation across Collin County.',
   },
   '/services': {
-    title: 'Buy & Sell Services | Collin County Real Estate | Oak & Key',
+    title: 'Buyer, Seller & Neighborhood Services | Oak & Key',
     description:
-      'Clear guidance for buying a home, preparing to sell, and understanding local neighborhoods in Plano, Frisco, Allen, and McKinney.',
+      'Structured buyer plans, comparable home valuations, and neighborhood guidance across Plano, Frisco, Allen, and McKinney.',
   },
   '/properties': {
-    title: 'Homes for Sale in Plano, Frisco, Allen & McKinney, TX | Oak & Key',
+    title: 'Properties & Listing Alerts | Plano, Frisco, Allen & McKinney | Oak & Key',
     description:
-      'Explore homes and sign up for new listing alerts across Plano, Frisco, Allen, and McKinney with Claire Bennett at Oak & Key.',
+      'Browse available residential properties or register for direct listing alerts across Collin County with Oak & Key.',
   },
   '/open-houses': {
-    title: 'Open Houses | Plano, Frisco, Allen & McKinney, TX | Oak & Key',
-    description:
-      'Upcoming open houses across Plano, Frisco, Allen, and McKinney, Texas with Claire Bennett at Oak & Key.',
+    title: 'Open Houses | Oak & Key Residential Real Estate',
+    description: 'Upcoming open houses across Plano, Frisco, Allen, and McKinney with Oak & Key.',
   },
   '/reviews': {
-    title: 'Client Reviews | Claire Bennett, REALTOR® | Oak & Key',
-    description:
-      'Client feedback for Claire Bennett, REALTOR with Crestline Realty Group serving Plano, Frisco, Allen, and McKinney.',
+    title: 'Client Reviews | Oak & Key Residential Real Estate',
+    description: 'Client feedback for Claire Bennett at Oak & Key Residential Real Estate.',
   },
   '/contact': {
-    title: 'Contact Claire Bennett | Oak & Key | Crestline Realty Group',
+    title: 'Contact | Oak & Key Residential Real Estate',
     description:
-      'Start the conversation with Claire Bennett, REALTOR serving Plano, Frisco, Allen, and McKinney, TX.',
+      'Schedule a private buyer or seller consultation with Claire Bennett at Oak & Key.',
   },
 };
 

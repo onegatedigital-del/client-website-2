@@ -16,8 +16,8 @@ export function Accordion({ items, heading = 'Frequently Asked Questions' }: Acc
 
   return (
     <div className="space-y-6">
-      <h2 className="font-serif text-2xl sm:text-3xl font-semibold text-[#1B2A3A]">{heading}</h2>
-      <div className="divide-y divide-[#E2DDD4] border-y border-[#E2DDD4]">
+      <h2 className="font-serif text-3xl sm:text-4xl font-semibold text-[#111315]">{heading}</h2>
+      <div className="divide-y divide-[#E2E5E3] border-y border-[#E2E5E3]">
         {items.map((item, idx) => {
           const isOpen = openIndex === idx;
           const panelId = `faq-panel-${idx}`;
@@ -31,11 +31,11 @@ export function Accordion({ items, heading = 'Frequently Asked Questions' }: Acc
                   aria-expanded={isOpen}
                   aria-controls={panelId}
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
-                  className="w-full min-h-[52px] py-4 flex items-center justify-between gap-4 text-left text-base sm:text-lg font-medium text-[#1B2A3A] hover:text-[#7D5E2F] transition-colors cursor-pointer"
+                  className="w-full min-h-[52px] py-4 flex items-center justify-between gap-4 text-left text-base sm:text-lg font-medium text-[#111315] hover:text-[#1B4D3E] transition-colors cursor-pointer"
                 >
                   <span>{item.question}</span>
                   <ChevronDown
-                    className={`w-5 h-5 shrink-0 text-[#7D5E2F] transition-transform duration-200 ${
+                    className={`w-5 h-5 shrink-0 text-[#1B4D3E] transition-transform duration-200 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                     aria-hidden="true"
@@ -47,7 +47,7 @@ export function Accordion({ items, heading = 'Frequently Asked Questions' }: Acc
                   id={panelId}
                   role="region"
                   aria-labelledby={buttonId}
-                  className="pb-5 pr-8 text-[15px] sm:text-base text-[#425263] leading-relaxed"
+                  className="pb-5 pr-8 text-[15px] sm:text-base text-[#4F565E] leading-relaxed"
                 >
                   {item.answer}
                 </div>

@@ -24,9 +24,9 @@ export function Footer() {
   const hasLicense = Boolean(SITE_CONFIG.legal.licenseNumber.trim());
 
   return (
-    <footer className="bg-[#1B2A3A] text-[#FAF8F5] border-t border-[#2A3B50]">
+    <footer className="bg-[#111315] text-[#FFFFFF] border-t border-[#262B30]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-24 md:py-16">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-0 pb-12 border-b border-[#B08D57]/30">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-0 pb-12 border-b border-[#262B30]">
           {/* Column 1 */}
           <div className="lg:pr-6 space-y-4">
             <a
@@ -35,18 +35,18 @@ export function Footer() {
                 e.preventDefault();
                 navigate('/');
               }}
-              className="inline-flex items-center gap-2.5 text-[#FAF8F5]"
+              className="inline-flex items-center gap-2.5 text-[#FFFFFF]"
             >
-              <span className="w-8 h-8 rounded-md border border-[#B08D57]/60 bg-[#FAF8F5]/5 flex items-center justify-center text-[#B08D57]">
+              <span className="w-8 h-8 rounded-md bg-[#1B4D3E] flex items-center justify-center text-[#FFFFFF]">
                 <KeyRound className="w-4 h-4" aria-hidden="true" />
               </span>
-              <span className="font-serif text-lg font-semibold tracking-tight">
+              <span className="font-serif text-xl font-semibold tracking-tight">
                 {SITE_CONFIG.brandName}
               </span>
             </a>
 
-            <div className="space-y-1 text-sm text-[#AEB7C4]">
-              <p className="font-semibold text-[#FAF8F5]">
+            <div className="space-y-1 text-sm text-[#A9B1B9]">
+              <p className="font-semibold text-[#FFFFFF]">
                 {SITE_CONFIG.agentName}, {SITE_CONFIG.agentTitle}
               </p>
               <p>{SITE_CONFIG.brokerageName}</p>
@@ -57,9 +57,9 @@ export function Footer() {
           </div>
 
           {/* Column 2: Explore */}
-          <div className="lg:px-6 lg:border-l lg:border-[#B08D57]/30 space-y-3">
-            <h2 className="font-serif text-base font-semibold text-[#FAF8F5]">Explore</h2>
-            <ul className="space-y-1.5 text-sm text-[#AEB7C4]">
+          <div className="lg:px-6 lg:border-l lg:border-[#262B30] space-y-3">
+            <h2 className="font-serif text-lg font-semibold text-[#FFFFFF]">Explore</h2>
+            <ul className="space-y-1.5 text-sm text-[#A9B1B9]">
               {exploreLinks.map((link) => (
                 <li key={link.path}>
                   <a
@@ -68,7 +68,7 @@ export function Footer() {
                       e.preventDefault();
                       navigate(link.path);
                     }}
-                    className="inline-flex items-center min-h-[36px] hover:text-[#B08D57] transition-colors"
+                    className="inline-flex items-center min-h-[36px] hover:text-[#FFFFFF] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -78,9 +78,9 @@ export function Footer() {
           </div>
 
           {/* Column 3: Services */}
-          <div className="lg:px-6 lg:border-l lg:border-[#B08D57]/30 space-y-3">
-            <h2 className="font-serif text-base font-semibold text-[#FAF8F5]">Services</h2>
-            <ul className="space-y-1.5 text-sm text-[#AEB7C4]">
+          <div className="lg:px-6 lg:border-l lg:border-[#262B30] space-y-3">
+            <h2 className="font-serif text-lg font-semibold text-[#FFFFFF]">Services</h2>
+            <ul className="space-y-1.5 text-sm text-[#A9B1B9]">
               <li>
                 <a
                   href="/services#buy"
@@ -88,7 +88,7 @@ export function Footer() {
                     e.preventDefault();
                     navigate('/services#buy');
                   }}
-                  className="inline-flex items-center min-h-[36px] hover:text-[#B08D57] transition-colors"
+                  className="inline-flex items-center min-h-[36px] hover:text-[#FFFFFF] transition-colors"
                 >
                   Buy a Home
                 </a>
@@ -100,7 +100,7 @@ export function Footer() {
                     e.preventDefault();
                     navigate('/services#sell');
                   }}
-                  className="inline-flex items-center min-h-[36px] hover:text-[#B08D57] transition-colors"
+                  className="inline-flex items-center min-h-[36px] hover:text-[#FFFFFF] transition-colors"
                 >
                   Sell Your Home
                 </a>
@@ -112,7 +112,7 @@ export function Footer() {
                     e.preventDefault();
                     navigate('/services#local-guidance');
                   }}
-                  className="inline-flex items-center min-h-[36px] hover:text-[#B08D57] transition-colors"
+                  className="inline-flex items-center min-h-[36px] hover:text-[#FFFFFF] transition-colors"
                 >
                   Local Guidance
                 </a>
@@ -121,9 +121,9 @@ export function Footer() {
           </div>
 
           {/* Column 4: Areas */}
-          <div className="lg:px-6 lg:border-l lg:border-[#B08D57]/30 space-y-3">
-            <h2 className="font-serif text-base font-semibold text-[#FAF8F5]">Areas</h2>
-            <ul className="space-y-1.5 text-sm text-[#AEB7C4]">
+          <div className="lg:px-6 lg:border-l lg:border-[#262B30] space-y-3">
+            <h2 className="font-serif text-lg font-semibold text-[#FFFFFF]">Areas</h2>
+            <ul className="space-y-1.5 text-sm text-[#A9B1B9]">
               {LOCAL_AREAS.map((area) => (
                 <li key={area.slug}>
                   <a
@@ -134,7 +134,7 @@ export function Footer() {
                         searchPrefill: { mode: 'buy', locations: [area.name] },
                       });
                     }}
-                    className="inline-flex items-center min-h-[36px] hover:text-[#B08D57] transition-colors"
+                    className="inline-flex items-center min-h-[36px] hover:text-[#FFFFFF] transition-colors"
                   >
                     {area.name}
                   </a>
@@ -144,16 +144,16 @@ export function Footer() {
           </div>
 
           {/* Column 5: Connect */}
-          <div className="lg:pl-6 lg:border-l lg:border-[#B08D57]/30 space-y-3">
-            <h2 className="font-serif text-base font-semibold text-[#FAF8F5]">Connect</h2>
-            <ul className="space-y-2 text-sm text-[#AEB7C4]">
+          <div className="lg:pl-6 lg:border-l lg:border-[#262B30] space-y-3">
+            <h2 className="font-serif text-lg font-semibold text-[#FFFFFF]">Connect</h2>
+            <ul className="space-y-2 text-sm text-[#A9B1B9]">
               <li>
-                <span className="inline-flex items-center min-h-[36px] text-[#AEB7C4]">
+                <span className="inline-flex items-center min-h-[36px] text-[#A9B1B9]">
                   {SITE_CONFIG.legal.social.instagramLabel}
                 </span>
               </li>
               <li>
-                <span className="inline-flex items-center min-h-[36px] text-[#AEB7C4]">
+                <span className="inline-flex items-center min-h-[36px] text-[#A9B1B9]">
                   {SITE_CONFIG.legal.social.facebookLabel}
                 </span>
               </li>
@@ -161,12 +161,12 @@ export function Footer() {
                 {hasPhone ? (
                   <a
                     href={`tel:${SITE_CONFIG.contact.phone.replace(/\D/g, '')}`}
-                    className="inline-flex items-center min-h-[36px] hover:text-[#B08D57] transition-colors"
+                    className="inline-flex items-center min-h-[36px] hover:text-[#FFFFFF] transition-colors"
                   >
                     {SITE_CONFIG.contact.phone}
                   </a>
                 ) : (
-                  <span className="inline-flex items-center min-h-[36px] text-[#AEB7C4]">
+                  <span className="inline-flex items-center min-h-[36px] text-[#A9B1B9]">
                     Phone:
                   </span>
                 )}
@@ -175,12 +175,12 @@ export function Footer() {
                 {hasEmail ? (
                   <a
                     href={`mailto:${SITE_CONFIG.contact.email}`}
-                    className="inline-flex items-center min-h-[36px] hover:text-[#B08D57] transition-colors"
+                    className="inline-flex items-center min-h-[36px] hover:text-[#FFFFFF] transition-colors"
                   >
                     {SITE_CONFIG.contact.email}
                   </a>
                 ) : (
-                  <span className="inline-flex items-center min-h-[36px] text-[#AEB7C4]">
+                  <span className="inline-flex items-center min-h-[36px] text-[#A9B1B9]">
                     Email:
                   </span>
                 )}
@@ -191,7 +191,7 @@ export function Footer() {
                     href={SITE_CONFIG.contact.googleBusinessProfileUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center min-h-[36px] hover:text-[#B08D57] transition-colors"
+                    className="inline-flex items-center min-h-[36px] hover:text-[#FFFFFF] transition-colors"
                   >
                     Google Business Profile
                   </a>
@@ -201,10 +201,10 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-[#AEB7C4]">
+        <div className="pt-8 flex flex-wrap items-center justify-between gap-4 text-xs text-[#A9B1B9]">
           <p>
             © 2026 {SITE_CONFIG.brandName}. All rights reserved. · Equal Housing Opportunity
-            {hasLicense && ` · TX Real Estate License #${SITE_CONFIG.legal.licenseNumber}`}
+            {hasLicense && ` · License #${SITE_CONFIG.legal.licenseNumber}`}
           </p>
           <p>
             {SITE_CONFIG.agentName}, {SITE_CONFIG.agentTitle} · {SITE_CONFIG.brokerageName}

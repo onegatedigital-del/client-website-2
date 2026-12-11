@@ -22,7 +22,7 @@ export function FieldWrapper({
 }: FieldWrapperProps) {
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-[#1B2A3A]">
+      <label htmlFor={id} className="block text-sm font-medium text-[#111315]">
         {label}
         {required && (
           <span className="text-[#B42318] ml-1" aria-hidden="true">
@@ -32,7 +32,7 @@ export function FieldWrapper({
       </label>
       {children}
       {helperText && !error && (
-        <p id={`${id}-helper`} className="text-xs text-[#5B6573]">
+        <p id={`${id}-helper`} className="text-xs text-[#4F565E]">
           {helperText}
         </p>
       )}
@@ -83,7 +83,7 @@ export function FormPrivacyLine({
 }: {
   text?: string;
 }) {
-  return <p className="text-xs text-[#5B6573]">{text}</p>;
+  return <p className="text-xs text-[#4F565E]">{text}</p>;
 }
 
 export function FormSuccessState({
@@ -102,12 +102,12 @@ export function FormSuccessState({
     <div
       role="status"
       aria-live="polite"
-      className="rounded-lg border border-[#B08D57]/70 bg-[#F1ECE4] p-6 sm:p-8 space-y-4"
+      className="rounded-xl border border-[#1B4D3E]/30 bg-[#EBF3F0] p-6 sm:p-8 space-y-4"
     >
       <div className="flex items-start gap-3">
-        <CheckCircle2 className="w-6 h-6 text-[#8F6F40] shrink-0 mt-0.5" aria-hidden="true" />
+        <CheckCircle2 className="w-6 h-6 text-[#1B4D3E] shrink-0 mt-0.5" aria-hidden="true" />
         <div className="space-y-1">
-          <h3 className="font-serif text-[22px] font-semibold text-[#1B2A3A]">
+          <h3 className="font-serif text-[22px] font-semibold text-[#111315]">
             {cleanFirst
               ? `Thanks, ${cleanFirst}. ${SITE_CONFIG.agentFirstName} will reply within one business day.`
               : `Thanks. ${SITE_CONFIG.agentFirstName} will reply within one business day.`}
@@ -122,7 +122,7 @@ export function FormSuccessState({
             e.preventDefault();
             navigate('/properties');
           }}
-          className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-md bg-[#1B2A3A] text-[#FAF8F5] text-sm font-semibold hover:bg-[#273B50] transition-colors"
+          className="inline-flex items-center justify-center min-h-[44px] px-5 py-2.5 rounded-md bg-[#111315] text-[#FFFFFF] text-sm font-semibold hover:bg-[#1B4D3E] transition-colors"
         >
           Back to Properties
         </a>
@@ -130,7 +130,7 @@ export function FormSuccessState({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md border border-[#E4DED3] bg-[#FFFFFF] text-[#1B2A3A] text-sm font-medium hover:bg-[#FAF8F5] transition-colors cursor-pointer"
+            className="inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-md border border-[#E2E5E3] bg-[#FFFFFF] text-[#111315] text-sm font-medium hover:bg-[#F6F7F6] transition-colors cursor-pointer"
           >
             {resetLabel}
           </button>
@@ -141,8 +141,8 @@ export function FormSuccessState({
 }
 
 export const inputBaseClasses = (hasError?: boolean) =>
-  `w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border text-[15px] text-[#1F2A36] bg-[#FAF8F5] placeholder:text-[#6B7583] transition-colors ${
+  `w-full min-h-[44px] px-3.5 py-2.5 rounded-lg border text-[15px] text-[#111315] bg-[#F6F7F6] placeholder:text-[#6B727B] transition-colors ${
     hasError
       ? 'border-[#B42318] focus-visible:outline-[#B42318]'
-      : 'border-[#E4DED3] hover:border-[#B08D57]/70'
+      : 'border-[#E2E5E3] hover:border-[#1B4D3E]/50'
   }`;

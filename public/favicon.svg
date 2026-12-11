@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="14" fill="#1B2A3A" />
-  <rect x="3" y="3" width="58" height="58" rx="11" stroke="#B08D57" stroke-opacity="0.45" stroke-width="1.5" />
+  <rect width="64" height="64" rx="14" fill="#111315" />
+  <rect x="4" y="4" width="56" height="56" rx="10" stroke="#1B4D3E" stroke-width="2" />
   <path
-    d="M16 30L32 17L48 30"
-    stroke="#FAF8F5"
+    d="M17 31L32 18L47 31"
+    stroke="#FFFFFF"
     stroke-width="2.75"
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <circle cx="32" cy="34" r="5.5" stroke="#B08D57" stroke-width="2.5" />
+  <circle cx="32" cy="35" r="5" stroke="#52B788" stroke-width="2.5" />
   <path
-    d="M32 39.5V49M32 45H36.5"
-    stroke="#B08D57"
+    d="M32 40V49M32 45.5H36.5"
+    stroke="#52B788"
     stroke-width="2.5"
     stroke-linecap="round"
     stroke-linejoin="round"

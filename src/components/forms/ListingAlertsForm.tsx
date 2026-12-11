@@ -65,17 +65,17 @@ export function ListingAlertsForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className={`relative rounded-lg border border-[#E4DED3] p-6 sm:p-8 space-y-5 ${
-        compact ? 'bg-[#F1ECE4]' : 'bg-[#FFFFFF] shadow-[0_10px_30px_rgba(27,42,58,0.08)]'
+      className={`relative rounded-xl border border-[#E2E5E3] p-6 sm:p-8 space-y-5 ${
+        compact ? 'bg-[#F6F7F6]' : 'bg-[#FFFFFF] shadow-[0_12px_32px_rgba(17,19,21,0.06)]'
       }`}
     >
       <HoneypotField value={honeypot} onChange={setHoneypot} id={`${idPrefix}-honeypot`} />
 
       <div className="space-y-1">
-        <h3 className="font-serif text-[22px] sm:text-2xl font-semibold text-[#1B2A3A]">
+        <h3 className="font-serif text-[22px] sm:text-2xl font-semibold text-[#111315]">
           {heading}
         </h3>
-        <p className="text-sm text-[#5B6573]">
+        <p className="text-sm text-[#4F565E]">
           Receive updates when new homes in Plano, Frisco, Allen, or McKinney hit the market.
         </p>
       </div>
@@ -105,7 +105,7 @@ export function ListingAlertsForm({
           </div>
           <button
             type="submit"
-            className="w-full sm:w-auto sm:mt-[26px] min-h-[44px] px-6 py-2.5 rounded-md bg-[#B08D57] text-[#1B2A3A] text-sm font-semibold hover:bg-[#8F6F40] hover:text-[#FAF8F5] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="w-full sm:w-auto sm:mt-[26px] min-h-[44px] px-6 py-2.5 rounded-md bg-[#1B4D3E] text-[#FFFFFF] text-sm font-semibold hover:bg-[#13382D] transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             {buttonLabel}
           </button>
@@ -183,7 +183,7 @@ export function ListingAlertsForm({
         <div>
           <button
             type="submit"
-            className="w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-md bg-[#B08D57] text-[#1B2A3A] text-sm font-semibold hover:bg-[#8F6F40] hover:text-[#FAF8F5] transition-colors cursor-pointer"
+            className="w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-md bg-[#1B4D3E] text-[#FFFFFF] text-sm font-semibold hover:bg-[#13382D] transition-colors cursor-pointer"
           >
             {buttonLabel}
           </button>

@@ -33,10 +33,10 @@ function PageView() {
 export default function App() {
   return (
     <RouterProvider>
-      <div className="min-h-screen flex flex-col bg-[#FAF8F5] text-[#1F2A36]">
+      <div className="min-h-screen flex flex-col bg-[#FFFFFF] text-[#111315]">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#1B2A3A] focus:text-[#FAF8F5] focus:text-sm focus:font-semibold"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#1B4D3E] focus:text-[#FFFFFF] focus:text-sm focus:font-semibold"
         >
           Skip to main content
         </a>

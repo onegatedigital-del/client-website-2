@@ -89,14 +89,14 @@ export function SellerValuationForm({ initialLocation }: { initialLocation?: str
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="relative bg-[#FFFFFF] border border-[#E4DED3] rounded-lg p-6 sm:p-8 space-y-8 shadow-[0_10px_30px_rgba(27,42,58,0.08)]"
+      className="relative bg-[#FFFFFF] border border-[#E2E5E3] rounded-xl p-6 sm:p-8 space-y-8 shadow-[0_12px_32px_rgba(17,19,21,0.06)]"
     >
       <HoneypotField value={honeypot} onChange={setHoneypot} id="seller-honeypot" />
 
       <div className="space-y-5">
-        <div className="pb-2 border-b border-[#E4DED3]">
-          <h3 className="font-serif text-[22px] font-semibold text-[#1B2A3A]">About your home</h3>
-          <p className="text-sm text-[#5B6573]">
+        <div className="pb-2 border-b border-[#E2E5E3]">
+          <h3 className="font-serif text-[22px] font-semibold text-[#111315]">About your home</h3>
+          <p className="text-sm text-[#4F565E]">
             Property details help prepare a grounded comparable market analysis.
           </p>
         </div>
@@ -203,9 +203,9 @@ export function SellerValuationForm({ initialLocation }: { initialLocation?: str
       </div>
 
       <div className="space-y-5">
-        <div className="pb-2 border-b border-[#E4DED3]">
-          <h3 className="font-serif text-[22px] font-semibold text-[#1B2A3A]">How to reach you</h3>
-          <p className="text-sm text-[#5B6573]">
+        <div className="pb-2 border-b border-[#E2E5E3]">
+          <h3 className="font-serif text-[22px] font-semibold text-[#111315]">How to reach you</h3>
+          <p className="text-sm text-[#4F565E]">
             Where to send your home value review.
           </p>
         </div>
@@ -272,7 +272,7 @@ export function SellerValuationForm({ initialLocation }: { initialLocation?: str
         </div>
 
         <fieldset className="space-y-1.5">
-          <legend className="text-sm font-medium text-[#1B2A3A]">
+          <legend className="text-sm font-medium text-[#111315]">
             Have you sold with an agent before?
           </legend>
           <div className="flex items-center gap-3 pt-0.5">
@@ -283,8 +283,8 @@ export function SellerValuationForm({ initialLocation }: { initialLocation?: str
                   key={choice}
                   className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-md border text-sm cursor-pointer transition-colors ${
                     selected
-                      ? 'border-[#B08D57] bg-[#F1ECE4] font-semibold text-[#1B2A3A]'
-                      : 'border-[#E4DED3] bg-[#FAF8F5] text-[#5B6573] hover:border-[#B08D57]/60'
+                      ? 'border-[#1B4D3E] bg-[#EBF3F0] font-semibold text-[#111315]'
+                      : 'border-[#E2E5E3] bg-[#F6F7F6] text-[#4F565E] hover:border-[#1B4D3E]/50'
                   }`}
                 >
                   <input
@@ -293,7 +293,7 @@ export function SellerValuationForm({ initialLocation }: { initialLocation?: str
                     value={choice}
                     checked={selected}
                     onChange={() => setFormData((prev) => ({ ...prev, soldBefore: choice }))}
-                    className="accent-[#1B2A3A]"
+                    className="accent-[#1B4D3E]"
                   />
                   <span>{choice}</span>
                 </label>
@@ -303,10 +303,10 @@ export function SellerValuationForm({ initialLocation }: { initialLocation?: str
         </fieldset>
       </div>
 
-      <div className="space-y-3 pt-2 border-t border-[#E4DED3]">
+      <div className="space-y-3 pt-2 border-t border-[#E2E5E3]">
         <button
           type="submit"
-          className="w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-md bg-[#B08D57] text-[#1B2A3A] text-sm font-semibold hover:bg-[#8F6F40] hover:text-[#FAF8F5] transition-colors cursor-pointer"
+          className="w-full sm:w-auto min-h-[44px] px-7 py-3 rounded-md bg-[#1B4D3E] text-[#FFFFFF] text-sm font-semibold hover:bg-[#13382D] transition-colors cursor-pointer"
         >
           Get my home value
         </button>

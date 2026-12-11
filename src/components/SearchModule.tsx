@@ -105,19 +105,26 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
     }
   };
 
+  const modeHelperText =
+    mode === 'buy'
+      ? 'Search Plano, Frisco, Allen & McKinney homes'
+      : mode === 'sell'
+      ? 'Explore our four-step selling roadmap'
+      : 'Request a comparable market valuation for your home';
+
   const buttonLabel =
     mode === 'buy' ? 'Search' : mode === 'sell' ? 'Sell guide' : 'Home value';
 
   return (
     <div
       ref={containerRef}
-      className="bg-[#FFFFFF] border border-[#E4DED3] rounded-lg p-4 sm:p-6 shadow-[0_10px_30px_rgba(27,42,58,0.08)]"
+      className="bg-[#FFFFFF] border border-[#E2E5E3] rounded-xl p-4 sm:p-6 shadow-[0_12px_32px_rgba(17,19,21,0.06)]"
     >
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#E4DED3]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-[#E2E5E3]">
         <div
           role="tablist"
           aria-label="Search Mode"
-          className="inline-flex items-center gap-1 p-1 rounded-md bg-[#F1ECE4] self-start"
+          className="inline-flex items-center gap-1 p-1 rounded-md bg-[#F6F7F6] border border-[#E2E5E3] self-start"
         >
           {(
             [
@@ -134,10 +141,10 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
                 role="tab"
                 aria-selected={active}
                 onClick={() => setMode(tab.id)}
-                className={`min-h-[40px] px-4 py-1.5 rounded-md text-sm font-medium whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                className={`min-h-[38px] px-4 py-1.5 rounded-md text-sm font-semibold whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
                   active
-                    ? 'bg-[#1B2A3A] text-[#FAF8F5]'
-                    : 'text-[#5B6573] hover:text-[#1B2A3A]'
+                    ? 'bg-[#111315] text-[#FFFFFF]'
+                    : 'text-[#4F565E] hover:text-[#111315]'
                 }`}
               >
                 {tab.label}
@@ -146,25 +153,23 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
           })}
         </div>
 
-        <p className="text-xs sm:text-sm text-[#5B6573]">
-          Search Plano, Frisco, Allen &amp; McKinney homes
-        </p>
+        <p className="text-xs sm:text-sm font-medium text-[#4F565E]">{modeHelperText}</p>
       </div>
 
       <form
         onSubmit={handleSubmit}
-        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.95fr_0.85fr_0.85fr_0.75fr_auto] gap-3 items-end"
+        className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.3fr_0.95fr_0.85fr_0.85fr_0.75fr_auto] gap-3 items-end"
       >
         <div className="relative sm:col-span-2 lg:col-span-1">
           <label
             htmlFor={`search-location-${variant}`}
-            className="block text-xs font-semibold text-[#1B2A3A] mb-1.5"
+            className="block text-xs font-semibold text-[#111315] mb-1.5"
           >
             Location
           </label>
           <div className="relative">
             <MapPin
-              className="w-4 h-4 text-[#8F6F40] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+              className="w-4 h-4 text-[#1B4D3E] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
               aria-hidden="true"
             />
             <input
@@ -183,7 +188,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
               }}
               onKeyDown={handleLocationKeyDown}
               placeholder="Plano, Frisco, Allen, McKinney"
-              className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-lg border border-[#E4DED3] bg-[#FAF8F5] text-sm text-[#1F2A36] placeholder:text-[#6B7583]"
+              className="w-full min-h-[44px] pl-9 pr-3 py-2 rounded-lg border border-[#E2E5E3] bg-[#F6F7F6] text-sm text-[#111315] placeholder:text-[#6B727B]"
             />
           </div>
 
@@ -191,7 +196,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
             <ul
               id={`location-listbox-${variant}`}
               role="listbox"
-              className="absolute left-0 right-0 mt-1 z-30 bg-[#FFFFFF] border border-[#E4DED3] rounded-lg shadow-[0_10px_30px_rgba(27,42,58,0.08)] py-1 max-h-48 overflow-auto"
+              className="absolute left-0 right-0 mt-1 z-30 bg-[#FFFFFF] border border-[#E2E5E3] rounded-lg shadow-[0_12px_32px_rgba(17,19,21,0.08)] py-1 max-h-48 overflow-auto"
             >
               {filteredCities.map((city, idx) => (
                 <li
@@ -205,12 +210,12 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
                   }}
                   className={`px-3 py-2.5 text-sm cursor-pointer flex items-center justify-between ${
                     highlightedIdx === idx
-                      ? 'bg-[#F1ECE4] text-[#1B2A3A] font-medium'
-                      : 'text-[#1F2A36] hover:bg-[#FAF8F5]'
+                      ? 'bg-[#EBF3F0] text-[#1B4D3E] font-semibold'
+                      : 'text-[#111315] hover:bg-[#F6F7F6]'
                   }`}
                 >
                   <span>{city}</span>
-                  <span className="text-xs text-[#5B6573]">Collin County</span>
+                  <span className="text-xs text-[#4F565E]">Collin County</span>
                 </li>
               ))}
             </ul>
@@ -220,7 +225,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
         <div>
           <label
             htmlFor={`search-property-type-${variant}`}
-            className="block text-xs font-semibold text-[#1B2A3A] mb-1.5"
+            className="block text-xs font-semibold text-[#111315] mb-1.5"
           >
             Property type
           </label>
@@ -228,7 +233,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
             id={`search-property-type-${variant}`}
             value={propertyType}
             onChange={(e) => setPropertyType(e.target.value)}
-            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#E4DED3] bg-[#FAF8F5] text-sm text-[#1F2A36]"
+            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#E2E5E3] bg-[#F6F7F6] text-sm text-[#111315]"
           >
             {PROPERTY_TYPE_OPTIONS.map((opt) => (
               <option key={opt.label} value={opt.value}>
@@ -241,7 +246,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
         <div>
           <label
             htmlFor={`search-min-price-${variant}`}
-            className="block text-xs font-semibold text-[#1B2A3A] mb-1.5"
+            className="block text-xs font-semibold text-[#111315] mb-1.5"
           >
             Min price
           </label>
@@ -249,7 +254,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
             id={`search-min-price-${variant}`}
             value={minPrice}
             onChange={(e) => setMinPrice(e.target.value)}
-            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#E4DED3] bg-[#FAF8F5] text-sm text-[#1F2A36]"
+            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#E2E5E3] bg-[#F6F7F6] text-sm text-[#111315]"
           >
             {MIN_PRICE_OPTIONS.map((opt) => (
               <option key={opt.label} value={opt.value}>
@@ -262,7 +267,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
         <div>
           <label
             htmlFor={`search-max-price-${variant}`}
-            className="block text-xs font-semibold text-[#1B2A3A] mb-1.5"
+            className="block text-xs font-semibold text-[#111315] mb-1.5"
           >
             Max price
           </label>
@@ -270,7 +275,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
             id={`search-max-price-${variant}`}
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
-            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#E4DED3] bg-[#FAF8F5] text-sm text-[#1F2A36]"
+            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#E2E5E3] bg-[#F6F7F6] text-sm text-[#111315]"
           >
             {MAX_PRICE_OPTIONS.map((opt) => (
               <option key={opt.label} value={opt.value}>
@@ -283,7 +288,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
         <div>
           <label
             htmlFor={`search-beds-${variant}`}
-            className="block text-xs font-semibold text-[#1B2A3A] mb-1.5"
+            className="block text-xs font-semibold text-[#111315] mb-1.5"
           >
             Beds
           </label>
@@ -291,7 +296,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
             id={`search-beds-${variant}`}
             value={beds}
             onChange={(e) => setBeds(e.target.value)}
-            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#E4DED3] bg-[#FAF8F5] text-sm text-[#1F2A36]"
+            className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-[#E2E5E3] bg-[#F6F7F6] text-sm text-[#111315]"
           >
             {BED_OPTIONS.map((opt) => (
               <option key={opt.label} value={opt.value}>
@@ -303,7 +308,7 @@ export function SearchModule({ onApplyFilters, variant = 'home' }: SearchModuleP
 
         <button
           type="submit"
-          className="w-full lg:w-auto min-h-[44px] px-6 py-2.5 rounded-md bg-[#B08D57] text-[#1B2A3A] text-sm font-semibold hover:bg-[#8F6F40] hover:text-[#FAF8F5] transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer sm:col-span-2 lg:col-span-1"
+          className="w-full lg:w-auto min-h-[44px] px-6 py-2.5 rounded-md bg-[#1B4D3E] text-[#FFFFFF] text-sm font-semibold hover:bg-[#13382D] transition-colors inline-flex items-center justify-center gap-2 whitespace-nowrap shrink-0 cursor-pointer sm:col-span-2 lg:col-span-1"
         >
           <Search className="w-4 h-4" aria-hidden="true" />
           <span>{buttonLabel}</span>

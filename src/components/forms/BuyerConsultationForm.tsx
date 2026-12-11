@@ -96,9 +96,9 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
   }
 
   return (
-    <div className="bg-[#FFFFFF] border border-[#E4DED3] rounded-lg p-6 sm:p-8 space-y-6 shadow-[0_10px_30px_rgba(27,42,58,0.08)]">
+    <div className="bg-[#FFFFFF] border border-[#E2E5E3] rounded-xl p-6 sm:p-8 space-y-6 shadow-[0_12px_32px_rgba(17,19,21,0.06)]">
       <div className="space-y-3">
-        <div className="flex items-center justify-between text-xs font-medium text-[#5B6573]">
+        <div className="flex items-center justify-between text-xs font-medium text-[#4F565E]">
           <span>
             Step {step} of 3 — {STEPS[step - 1].title}
           </span>
@@ -113,16 +113,16 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
               <li key={item.number} className="space-y-1.5">
                 <div
                   className={`h-1.5 rounded-sm transition-colors ${
-                    isComplete || isCurrent ? 'bg-[#B08D57]' : 'bg-[#E4DED3]'
+                    isComplete || isCurrent ? 'bg-[#1B4D3E]' : 'bg-[#E2E5E3]'
                   }`}
                 />
                 <span
                   className={`block text-xs truncate ${
                     isCurrent
-                      ? 'font-semibold text-[#1B2A3A]'
+                      ? 'font-semibold text-[#111315]'
                       : isComplete
-                      ? 'font-medium text-[#1F2A36]'
-                      : 'text-[#5B6573]'
+                      ? 'font-medium text-[#111315]'
+                      : 'text-[#4F565E]'
                   }`}
                 >
                   {item.number}. {item.title}
@@ -234,7 +234,7 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
               <button
                 type="button"
                 onClick={handleNextToStep2}
-                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-md bg-[#B08D57] text-[#1B2A3A] text-sm font-semibold hover:bg-[#8F6F40] hover:text-[#FAF8F5] transition-colors cursor-pointer"
+                className="w-full sm:w-auto min-h-[44px] px-6 py-2.5 rounded-md bg-[#1B4D3E] text-[#FFFFFF] text-sm font-semibold hover:bg-[#13382D] transition-colors cursor-pointer"
               >
                 Next
               </button>
@@ -309,7 +309,7 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
             </div>
 
             <fieldset className="space-y-2">
-              <legend className="text-sm font-medium text-[#1B2A3A]">Pre-approved?</legend>
+              <legend className="text-sm font-medium text-[#111315]">Pre-approved?</legend>
               <div className="flex flex-wrap gap-3">
                 {(['Yes', 'No', 'Not yet'] as const).map((choice) => {
                   const selected = formData.preApproved === choice;
@@ -318,8 +318,8 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
                       key={choice}
                       className={`inline-flex items-center gap-2 min-h-[44px] px-4 py-2 rounded-md border text-sm cursor-pointer transition-colors ${
                         selected
-                          ? 'border-[#B08D57] bg-[#F1ECE4] font-semibold text-[#1B2A3A]'
-                          : 'border-[#E4DED3] bg-[#FAF8F5] text-[#5B6573] hover:border-[#B08D57]/60'
+                          ? 'border-[#1B4D3E] bg-[#EBF3F0] font-semibold text-[#111315]'
+                          : 'border-[#E2E5E3] bg-[#F6F7F6] text-[#4F565E] hover:border-[#1B4D3E]/50'
                       }`}
                     >
                       <input
@@ -328,7 +328,7 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
                         value={choice}
                         checked={selected}
                         onChange={() => setFormData((prev) => ({ ...prev, preApproved: choice }))}
-                        className="accent-[#1B2A3A]"
+                        className="accent-[#1B4D3E]"
                       />
                       <span>{choice}</span>
                     </label>
@@ -341,14 +341,14 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
               <button
                 type="button"
                 onClick={() => setStep(1)}
-                className="min-h-[44px] px-5 py-2.5 rounded-md border border-[#E4DED3] bg-[#FAF8F5] text-[#1B2A3A] text-sm font-medium hover:bg-[#F1ECE4] transition-colors cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-md border border-[#E2E5E3] bg-[#FFFFFF] text-[#111315] text-sm font-medium hover:bg-[#F6F7F6] transition-colors cursor-pointer"
               >
                 Back
               </button>
               <button
                 type="button"
                 onClick={() => setStep(3)}
-                className="min-h-[44px] px-6 py-2.5 rounded-md bg-[#B08D57] text-[#1B2A3A] text-sm font-semibold hover:bg-[#8F6F40] hover:text-[#FAF8F5] transition-colors cursor-pointer"
+                className="min-h-[44px] px-6 py-2.5 rounded-md bg-[#1B4D3E] text-[#FFFFFF] text-sm font-semibold hover:bg-[#13382D] transition-colors cursor-pointer"
               >
                 Next
               </button>
@@ -358,20 +358,20 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
 
         {step === 3 && (
           <div className="space-y-5">
-            <div className="rounded-lg border border-[#E4DED3] bg-[#FAF8F5] divide-y divide-[#E4DED3]">
+            <div className="rounded-lg border border-[#E2E5E3] bg-[#F6F7F6] divide-y divide-[#E2E5E3]">
               <div className="p-4 flex items-start justify-between gap-4">
                 <div className="space-y-1 text-sm">
-                  <p className="font-semibold text-[#1B2A3A]">Contact</p>
-                  <p className="text-[#5B6573]">
+                  <p className="font-semibold text-[#111315]">Contact</p>
+                  <p className="text-[#4F565E]">
                     {formData.firstName} {formData.lastName}
                   </p>
-                  <p className="text-[#5B6573]">{formData.email}</p>
-                  <p className="text-[#5B6573] tabular-nums">{formData.phone}</p>
+                  <p className="text-[#4F565E]">{formData.email}</p>
+                  <p className="text-[#4F565E] tabular-nums">{formData.phone}</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setStep(1)}
-                  className="text-xs font-semibold text-[#1B2A3A] hover:text-[#8F6F40] underline underline-offset-4 min-h-[36px] px-2 cursor-pointer"
+                  className="text-xs font-semibold text-[#1B4D3E] hover:text-[#13382D] underline underline-offset-4 min-h-[36px] px-2 cursor-pointer"
                 >
                   Edit
                 </button>
@@ -379,21 +379,21 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
 
               <div className="p-4 flex items-start justify-between gap-4">
                 <div className="space-y-1 text-sm">
-                  <p className="font-semibold text-[#1B2A3A]">Preferences</p>
-                  <p className="text-[#5B6573]">
-                    Area: <span className="text-[#1F2A36]">{formData.area}</span> · Price:{' '}
-                    <span className="text-[#1F2A36]">{formData.priceRange}</span> ·{' '}
-                    <span className="text-[#1F2A36]">{formData.beds}</span>
+                  <p className="font-semibold text-[#111315]">Preferences</p>
+                  <p className="text-[#4F565E]">
+                    Area: <span className="text-[#111315]">{formData.area}</span> · Price:{' '}
+                    <span className="text-[#111315]">{formData.priceRange}</span> ·{' '}
+                    <span className="text-[#111315]">{formData.beds}</span>
                   </p>
-                  <p className="text-[#5B6573]">
-                    Timeline: <span className="text-[#1F2A36]">{formData.timeline}</span> ·
-                    Pre-approved: <span className="text-[#1F2A36]">{formData.preApproved}</span>
+                  <p className="text-[#4F565E]">
+                    Timeline: <span className="text-[#111315]">{formData.timeline}</span> ·
+                    Pre-approved: <span className="text-[#111315]">{formData.preApproved}</span>
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => setStep(2)}
-                  className="text-xs font-semibold text-[#1B2A3A] hover:text-[#8F6F40] underline underline-offset-4 min-h-[36px] px-2 cursor-pointer"
+                  className="text-xs font-semibold text-[#1B4D3E] hover:text-[#13382D] underline underline-offset-4 min-h-[36px] px-2 cursor-pointer"
                 >
                   Edit
                 </button>
@@ -404,13 +404,13 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
               <button
                 type="button"
                 onClick={() => setStep(2)}
-                className="min-h-[44px] px-5 py-2.5 rounded-md border border-[#E4DED3] bg-[#FAF8F5] text-[#1B2A3A] text-sm font-medium hover:bg-[#F1ECE4] transition-colors cursor-pointer"
+                className="min-h-[44px] px-5 py-2.5 rounded-md border border-[#E2E5E3] bg-[#FFFFFF] text-[#111315] text-sm font-medium hover:bg-[#F6F7F6] transition-colors cursor-pointer"
               >
                 Back
               </button>
               <button
                 type="submit"
-                className="min-h-[44px] px-6 py-2.5 rounded-md bg-[#B08D57] text-[#1B2A3A] text-sm font-semibold hover:bg-[#8F6F40] hover:text-[#FAF8F5] transition-colors cursor-pointer"
+                className="min-h-[44px] px-6 py-2.5 rounded-md bg-[#1B4D3E] text-[#FFFFFF] text-sm font-semibold hover:bg-[#13382D] transition-colors cursor-pointer"
               >
                 Send my buyer plan
               </button>
@@ -418,7 +418,7 @@ export function BuyerConsultationForm({ initialArea }: { initialArea?: string })
           </div>
         )}
 
-        <div className="pt-2 border-t border-[#E4DED3]">
+        <div className="pt-2 border-t border-[#E2E5E3]">
           <FormPrivacyLine />
         </div>
       </form>

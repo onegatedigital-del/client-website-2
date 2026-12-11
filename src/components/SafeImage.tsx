@@ -25,10 +25,10 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#F1ECE4] text-[#1B2A3A] border border-[#E4DED3] ${roundedClassName} ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#F6F7F6] text-[#111315] border border-[#E2E5E3] ${roundedClassName} ${className}`}
       >
-        <Home className="w-7 h-7 text-[#8F6F40] mb-2" aria-hidden="true" />
-        <span className="text-xs font-medium tracking-wide text-[#5B6573] px-3 text-center">
+        <Home className="w-7 h-7 text-[#1B4D3E] mb-2" aria-hidden="true" />
+        <span className="text-xs font-medium tracking-wide text-[#4F565E] px-3 text-center">
           {fallbackLabel || alt}
         </span>
       </div>
